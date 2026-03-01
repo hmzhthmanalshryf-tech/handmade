@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="checkout_title">إتمام الطلب | هاند ميد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        /* Form Details */
+        .checkout-form {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 2px solid var(--color-bg-darker);
+            color: var(--color-primary);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .payment-option:hover {
+            border-color: var(--color-primary);
+        }
+
+        .payment-option input {
+            margin-inline-end: 15px;
+        }
+
+        .payment-option i {
+            margin-inline-end: 10px;
+            color: var(--color-text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: var(--color-bg-darker);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h3 {
+            font-family: var(--font-serif);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .summary-item-name {
+            color: var(--color-text-muted);
+            flex-grow: 1;
+            padding-inline-end: 10px;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: #ddd;
+            margin: var(--spacing-md) 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .summary-row.total {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: var(--spacing-md);
+        }
+
+        /* Success Overlay */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(253, 251, 247, 0.98);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-slow);
+        }
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--color-success);
+            margin-bottom: var(--spacing-md);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .success-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar Layout -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="checkout_title">إتمام الطلب</h1>
+        </div>
+    </header>
+
+    <!-- Checkout Container -->
+    <section class="container checkout-container">
+        
+        <!-- Form -->
+        <div class="checkout-form">
+            <form id="checkoutForm">
+                
+                <div class="form-section">
+                    <h3 data-i18n="billing_details">تفاصيل الدفع والتوصيل</h3>
+                    <div class="form-group">
+                        <label data-i18n="form_name">الاسم الكامل</label>
+                        <input type="text" class="form-control" id="nameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_email">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="emailInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_phone">رقم الهاتف</label>
+                        <input type="tel" class="form-control" id="phoneInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_address">العنوان بالتفصيل</label>
+                        <textarea class="form-control" rows="3" id="addressInput" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 data-i18n="payment_method">طريقة الدفع</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cash" checked>
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <span data-i18n="pay_cash">الدفع عند الاستلام</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <span data-i18n="pay_card">بطاقة ائتمانية</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn" data-i18n="btn_submit">إرسال الطلب</button>
+                
+            </form>
+        </div>
+
+        <!-- Summary -->
+        <div class="order-summary">
+            <h3 data-i18n="summary_title">ملخص الطلب</h3>
+            <div id="summaryItems">
+                <!-- Injected via JS -->
+            </div>
+            
+            <div class="summary-divider"></div>
+            
+            <div class="summary-row">
+                <span data-i18n="cart_subtotal">المجموع الفرعي</span>
+                <span id="summarySubtotal"></span>
+            </div>
+            <div class="summary-row">
+                <span data-i18n="cart_shipping">الشحن</span>
+                <span data-i18n="shipping_val">مجاني</span>
+            </div>
+            
+            <div class="summary-divider"></div>
+            
+            <div class="summary-row total">
+                <span data-i18n="cart_total">الإجمالي</span>
+                <span id="summaryTotal"></span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <i class="fa-solid fa-circle-check success-icon"></i>
+        <h2 class="success-title" data-i18n="order_success">تم تأكيد طلبك بنجاح!</h2>
+        <p class="text-muted" style="margin-bottom: 30px;">شكراً لتسوقك من هاند ميد.</p>
+        <a href="index.html" class="btn btn-primary" data-i18n="btn_back_home">العودة للرئيسية</a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border: none;">
+                <p data-i18n="rights" style="margin-top: 30px;">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        appTranslations.ar.billing_details = "تفاصيل الدفع والتوصيل";
+        appTranslations.en.billing_details = "Billing & Shipping Details";
+
+        function renderSummary() {
+            // Redirect if cart is empty
+            if(AppState.cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            const itemsContainer = document.getElementById('summaryItems');
+            itemsContainer.innerHTML = AppState.cart.map(item => {
+                const totalItemPrice = item.price * item.quantity;
+                return `
+                    <div class="summary-item">
+                        <span class="summary-item-name">${item.quantity}x ${getProductLocal(item, 'name')}</span>
+                        <span>${totalItemPrice.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const subtotal = getCartTotal();
+            const priceStr = `${subtotal.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+            
+            document.getElementById('summarySubtotal').innerHTML = priceStr;
+            document.getElementById('summaryTotal').innerHTML = priceStr;
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Dummy logic to simulate success since JS validation by 'required' attribute worked
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('active');
+            
+            // Clear Cart
+            AppState.cart = [];
+            saveCart();
+            updateCartCounter();
+        });
+
+        window.addEventListener('langChanged', () => {
+            renderSummary();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSummary();
+        });
+    </script>
+</body>
+</html>

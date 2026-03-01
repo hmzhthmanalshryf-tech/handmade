@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_contact">تواصل معنا | هاند ميد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-xxl) 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .contact-section {
+            padding: var(--spacing-xxl) 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        /* Contact Info */
+        .contact-info-wrap {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+        }
+
+        .contact-info-wrap h2 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .info-item i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-white);
+            color: var(--color-secondary);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-content h4 {
+            color: var(--color-text-main);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .info-content p {
+            color: var(--color-text-muted);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form h2 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: var(--spacing-sm);
+        }
+
+        /* Map */
+        .map-section {
+            height: 400px;
+            width: 100%;
+            background-color: #eee;
+            margin-bottom: -5px; /* remove bottom gap */
+        }
+        
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) contrast(1.2) opacity(0.8);
+        }
+
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="contact.html" class="active" data-i18n="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-counter">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="nav_contact">تواصل معنا</h1>
+        </div>
+    </header>
+
+    <!-- Contact Content -->
+    <section class="contact-section container">
+        <div class="contact-container">
+            
+            <!-- Contact Info -->
+            <div class="contact-info-wrap">
+                <h2 data-i18n="contact_h2">نحن هنا لخدمتكم</h2>
+                <p class="text-muted" style="margin-bottom: var(--spacing-lg);" data-i18n="contact_desc">لا تتردد في التواصل معنا لأي استفسار أو طلب خاص. فريقنا جاهز دائماً لمساعدتك.</p>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div class="info-content">
+                        <h4 data-i18n="address_title">العنوان</h4>
+                        <p data-i18n="address_val">شارع الفن، عمان، الأردن</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div class="info-content">
+                        <h4 data-i18n="phone_title">رقم الهاتف</h4>
+                        <p dir="ltr">+962 79 000 0000</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div class="info-content">
+                        <h4 data-i18n="email_title">البريد الإلكتروني</h4>
+                        <p>hello@handmade.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2 data-i18n="form_h2">أرسل لنا رسالة</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label data-i18n="form_name">الاسم الكامل</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_email">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_subject">الموضوع</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_msg">الرسالة</label>
+                        <textarea class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" data-i18n="btn_submit">إرسال</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Dummy Map -->
+    <div class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.664448557342!2d35.91000631514755!3d31.96964748122301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca071871a3641%3A0xe6ec00223de49987!2sAmman%2C%20Jordan!5e0!3m2!1sen!2sus!4v1629891234567!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border: none;">
+                <p data-i18n="rights" style="margin-top: 30px;">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        appTranslations.ar.contact_h2 = "نحن هنا لخدمتكم";
+        appTranslations.ar.contact_desc = "لا تتردد في التواصل معنا لأي استفسار أو طلب خاص. فريقنا جاهز دائماً لمساعدتك.";
+        appTranslations.ar.address_title = "العنوان";
+        appTranslations.ar.address_val = "شارع الفن، عمان، الأردن";
+        appTranslations.ar.phone_title = "رقم الهاتف";
+        appTranslations.ar.email_title = "البريد الإلكتروني";
+        appTranslations.ar.form_h2 = "أرسل لنا رسالة";
+        appTranslations.ar.form_subject = "الموضوع";
+        appTranslations.ar.form_msg = "الرسالة";
+
+        appTranslations.en.contact_h2 = "We Are Here To Help";
+        appTranslations.en.contact_desc = "Don't hesitate to reach out for any inquiries or custom orders. Our team is always ready to assist you.";
+        appTranslations.en.address_title = "Address";
+        appTranslations.en.address_val = "Art Street, Amman, Jordan";
+        appTranslations.en.phone_title = "Phone Number";
+        appTranslations.en.email_title = "Email Address";
+        appTranslations.en.form_h2 = "Send Us a Message";
+        appTranslations.en.form_subject = "Subject";
+        appTranslations.en.form_msg = "Message";
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(getLangText('toast_added').replace('...', '')); // Quick dummy success
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

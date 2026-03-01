@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_home">الرئيسية | هاند ميد</title>
+    <!-- FontAwesome styling -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Hero Section specific styles -->
+    <style>
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--color-bg-darker);
+            overflow: hidden;
+            padding: var(--spacing-xxl) 0;
+        }
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+        .hero-content {
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-lg);
+            max-width: 500px;
+        }
+        .hero-image {
+            position: relative;
+            height: 500px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-shape {
+            position: absolute;
+            background-color: var(--color-accent);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .shape-1 { width: 400px; height: 400px; top: -100px; inset-inline-end: -100px; }
+        .shape-2 { width: 300px; height: 300px; bottom: -50px; inset-inline-start: -50px; background-color: var(--color-secondary); }
+
+        .testimonials {
+            background-color: var(--color-bg-darker);
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        .testimonial-card {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            position: relative;
+        }
+        .testimonial-card i.quote {
+            font-size: 2rem;
+            color: var(--color-accent);
+            opacity: 0.3;
+            margin-bottom: var(--spacing-sm);
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-muted);
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                margin: 0 auto var(--spacing-lg);
+            }
+            .hero-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-counter">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 data-i18n="hero_title">اكتشف جمال الصناعة اليدوية</h1>
+                <p data-i18n="hero_subtitle">مجموعة فريدة من المنتجات المصنوعة بلمسة فنية وحب لتضيف الدفء إلى منزلك.</p>
+                <a href="products.html" class="btn btn-primary">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span data-i18n="btn_shop_now">تسوق الآن</span>
+                </a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Handmade Pottery" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="sec_featured">منتجات مختارة</h2>
+            </div>
+            <div class="product-grid" id="featured-products">
+                <!-- Injected via JS -->
+            </div>
+            <div class="text-center" style="margin-top: var(--spacing-lg);">
+                <a href="products.html" class="btn btn-secondary" data-i18n="btn_view_all">عرض الكل</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section-padding" style="background-color: var(--color-bg-darker);">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="sec_bestsellers">الأكثر مبيعاً</h2>
+            </div>
+            <div class="product-grid" id="bestseller-products">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="sec_testimonials">آراء عملائنا</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left quote"></i>
+                    <p class="testimonial-text" data-i18n="test_1">"جودة المنتجات رائعة جداً والتفاصيل اليدوية تضيف لمسة خاصة. تجربة التسوق كانت ممتازة."</p>
+                    <h4 class="testimonial-author" data-i18n="author_1">سارة أحمد</h4>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left quote"></i>
+                    <p class="testimonial-text" data-i18n="test_2">"الشموع المعطرة رائحتها تدوم طويلاً وتغليف المنتجات أنيق جداً ويصلح كهدية."</p>
+                    <h4 class="testimonial-author" data-i18n="author_2">محمد خالد</h4>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left quote"></i>
+                    <p class="testimonial-text" data-i18n="test_3">"أحببت اللوحات الخشبية، القطع فريدة ولا تجدها في المتاجر العادية. شكراً لكم."</p>
+                    <h4 class="testimonial-author" data-i18n="author_3">ليلى محمود</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: var(--spacing-sm);">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Hand Made</span>
+                    </a>
+                    <p data-i18n="footer_desc">نصنع منتجات يدوية بحب وشغف لتضيف لمسة مميزة لحياتك.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 data-i18n="quick_links">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                        <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 data-i18n="contact_info">معلومات التواصل</h3>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-envelope"></i>  hello@handmade.com</li>
+                        <li><i class="fa-solid fa-phone"></i> +20 10 228 77 935</li>
+                        <li><i class="fa-solid fa-location-dot">المنيا، مصر</i> </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="rights">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+    
+    <!-- Home Page Logic -->
+    <script>
+        // Update dict with missing keys for home page
+        appTranslations.ar.hero_title = "اكتشف جمال الصناعة اليدوية";
+        appTranslations.ar.hero_subtitle = "مجموعة فريدة من المنتجات المصنوعة بلمسة فنية وحب لتضيف الدفء إلى منزلك.";
+        appTranslations.ar.btn_view_all = "عرض الكل";
+        appTranslations.ar.test_1 = '"جودة المنتجات رائعة جداً والتفاصيل اليدوية تضيف لمسة خاصة. تجربة التسوق كانت ممتازة."';
+        appTranslations.ar.author_1 = "سارة أحمد";
+        appTranslations.ar.test_2 = '"الشموع المعطرة رائحتها تدوم طويلاً وتغليف المنتجات أنيق جداً ويصلح كهدية."';
+        appTranslations.ar.author_2 = "محمد خالد";
+        appTranslations.ar.test_3 = '"أحببت اللوحات الخشبية، القطع فريدة ولا تجدها في المتاجر العادية. شكراً لكم."';
+        appTranslations.ar.author_3 = "ليلى محمود";
+
+        appTranslations.en.hero_title = "Discover the Beauty of Handmade";
+        appTranslations.en.hero_subtitle = "A unique collection of items made with artistic touch and love to add warmth to your home.";
+        appTranslations.en.btn_view_all = "View All";
+        appTranslations.en.test_1 = '"The product quality is amazing and the handmade details add a special touch. Great shopping experience."';
+        appTranslations.en.author_1 = "Sarah Ahmed";
+        appTranslations.en.test_2 = '"The scented candles are long-lasting and the packaging is very elegant, perfect for a gift."';
+        appTranslations.en.author_2 = "Mohammad Khalid";
+        appTranslations.en.test_3 = '"I loved the wooden wall art, the pieces are unique and you won\'t find them in regular stores. Thank you."';
+        appTranslations.en.author_3 = "Layla Mahmoud";
+
+        function renderProductCard(product) {
+            const isWishlisted = AppState.wishlist.includes(product.id);
+            const priceStr = `${product.price.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+            
+            // For categories translation logic
+            const catKey = 'cat_' + product.category;
+            const fallbackImage = 'https://images.unsplash.com/photo-1611076931754-055f9ce0eece?w=500&q=80'; // Sample fallback
+            
+            return `
+                <div class="product-card">
+                    <div class="badges">
+                        ${product.isFeatured ? `<span class="badge featured" data-i18n="sec_featured">${getLangText('sec_featured')}</span>` : ''}
+                        ${product.isBestSeller ? `<span class="badge bestseller" data-i18n="sec_bestsellers">${getLangText('sec_bestsellers')}</span>` : ''}
+                    </div>
+                    <button class="action-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${product.id}, this)">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                    <a href="product-details.html?id=${product.id}" class="product-image">
+                        <img src="${product.image.startsWith('assets') ? fallbackImage : product.image}" alt="${getProductLocal(product, 'name')}" loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category" data-i18n="${catKey}">${getLangText(catKey)}</span>
+                        <a href="product-details.html?id=${product.id}"><h3 class="product-title">${getProductLocal(product, 'name')}</h3></a>
+                        <div class="product-price">${priceStr}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="addToCart(${product.id}, 1)">
+                                <i class="fa-solid fa-cart-plus"></i> <span data-i18n="btn_add_to_cart">${getLangText('btn_add_to_cart')}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeProducts() {
+            const featuredContainer = document.getElementById('featured-products');
+            const bestsellerContainer = document.getElementById('bestseller-products');
+
+            if(featuredContainer) {
+                const featured = productsData.filter(p => p.isFeatured).slice(0, 4);
+                featuredContainer.innerHTML = featured.map(renderProductCard).join('');
+            }
+
+            if(bestsellerContainer) {
+                const bestsellers = productsData.filter(p => p.isBestSeller).slice(0, 4);
+                bestsellerContainer.innerHTML = bestsellers.map(renderProductCard).join('');
+            }
+        }
+
+        // Re-render specifically dynamically translated content when language changes
+        window.addEventListener('langChanged', () => {
+            renderHomeProducts();
+        });
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomeProducts();
+        });
+    </script>
+</body>
+</html>

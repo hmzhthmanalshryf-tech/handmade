@@ -1,0 +1,339 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="cart_title">سلة المشتريات | هاند ميد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        /* Cart Items */
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            background: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--border-radius-md);
+            object-fit: cover;
+            background-color: #f8f8f8;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--color-text-main);
+        }
+
+        .cart-item-price {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-pill);
+            overflow: hidden;
+            width: fit-content;
+            margin-top: 10px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fdfdfd;
+            font-size: 0.9rem;
+        }
+
+        .qty-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: none;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            inset-inline-end: 15px;
+            color: var(--color-error);
+            font-size: 1.2rem;
+            opacity: 0.6;
+            transition: opacity var(--transition-fast);
+        }
+        .remove-btn:hover {
+            opacity: 1;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h3 {
+            font-family: var(--font-serif);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-muted);
+        }
+
+        .summary-row.total {
+            color: var(--color-text-main);
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 1px solid #eee;
+            padding-top: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: var(--spacing-lg);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: var(--spacing-xxl) 0;
+            grid-column: 1 / -1;
+        }
+        .empty-cart i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: var(--spacing-md);
+        }
+        .empty-cart h2 {
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-md);
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cart-item-img {
+                width: 100%;
+                height: 200px;
+            }
+            .remove-btn {
+                top: auto;
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar Layout -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <a href="cart.html" class="nav-icon active">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-counter">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="cart_title">سلة المشتريات</h1>
+        </div>
+    </header>
+
+    <!-- Cart Container -->
+    <section class="container cart-container" id="cartContainer">
+        <!-- Rendered via JS -->
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border: none;">
+                <p data-i18n="rights" style="margin-top: 30px;">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        appTranslations.ar.summary_title = "ملخص الطلب";
+        appTranslations.ar.shipping_val = "مجاني";
+        
+        appTranslations.en.summary_title = "Order Summary";
+        appTranslations.en.shipping_val = "Free";
+
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            
+            if (AppState.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-arrow-down"></i>
+                        <h2 data-i18n="cart_empty">${getLangText('cart_empty')}</h2>
+                        <a href="products.html" class="btn btn-primary" data-i18n="btn_shop_now">${getLangText('btn_shop_now')}</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const fallbackImage = 'https://images.unsplash.com/photo-1611076931754-055f9ce0eece?w=200&q=80';
+            
+            const cartItemsHtml = AppState.cart.map(item => {
+                const imgUrl = item.image.startsWith('assets') ? fallbackImage : item.image;
+                const priceStr = `${item.price.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+                return `
+                    <div class="cart-item">
+                        <img src="${imgUrl}" alt="${getProductLocal(item, 'name')}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-title">${getProductLocal(item, 'name')}</h3>
+                            <div class="cart-item-price">${priceStr}</div>
+                            
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="handleQtyChange(${item.id}, -1)"><i class="fa-solid fa-minus"></i></button>
+                                <input type="number" class="qty-input" value="${item.quantity}" readonly>
+                                <button class="qty-btn" onclick="handleQtyChange(${item.id}, 1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                        <button class="remove-btn" onclick="handleRemove(${item.id})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const subtotal = getCartTotal();
+            const subtotalStr = `${subtotal.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+            
+            const summaryHtml = `
+                <div class="order-summary">
+                    <h3 data-i18n="summary_title">${getLangText('summary_title')}</h3>
+                    <div class="summary-row">
+                        <span data-i18n="cart_subtotal">${getLangText('cart_subtotal')}</span>
+                        <span>${subtotalStr}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-i18n="cart_shipping">${getLangText('cart_shipping')}</span>
+                        <span data-i18n="shipping_val">${getLangText('shipping_val')}</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span data-i18n="cart_total">${getLangText('cart_total')}</span>
+                        <span>${subtotalStr}</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary checkout-btn" data-i18n="btn_checkout">${getLangText('btn_checkout')}</a>
+                </div>
+            `;
+
+            container.innerHTML = `
+                <div class="cart-items">
+                    ${cartItemsHtml}
+                </div>
+                ${summaryHtml}
+            `;
+        }
+
+        // Global handlers attached directly to rendered buttons
+        window.handleQtyChange = function(id, change) {
+            const item = AppState.cart.find(i => i.id === id);
+            if(item) {
+                const newQty = item.quantity + change;
+                updateCartQuantity(id, newQty);
+            }
+        };
+
+        window.handleRemove = function(id) {
+            removeFromCart(id);
+        };
+
+        // Re-render when cart updates or language changes
+        window.addEventListener('cartUpdated', renderCart);
+        window.addEventListener('langChanged', renderCart);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_about">من نحن | هاند ميد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-xxl) 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .about-section {
+            padding: var(--spacing-xxl) 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xxl);
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            inset-inline-start: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-secondary);
+        }
+
+        .about-content p {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Stats */
+        .stats-section {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-xl) 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: var(--color-text-muted);
+            font-weight: 600;
+        }
+
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                <li><a href="about.html" class="active" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-counter">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="nav_about">من نحن</h1>
+        </div>
+    </header>
+
+    <!-- About Content -->
+    <section class="about-section container">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2 data-i18n="about_title">قصتنا تبدأ بالشغف</h2>
+                <p data-i18n="about_p1">في هاند ميد، نؤمن بأن كل قطعة مصنوعة يدوياً تحمل في طياتها روحاً وقصة لا يمكن للآلات أن تصنعها. بدأنا رحلتنا من رغبة بسيطة في تقديم منتجات فريدة تعكس الجمال والدفء.</p>
+                <p data-i18n="about_p2">نحن نتعاون مع أمهر الحرفيين والفنانين المحليين لنقدم لكم مجموعة منتقاة بعناية من الشموع المعطرة، الإكسسوارات، والأعمال الخشبية التي تضفي لمسة فنية دافئة على حياتكم اليومية.</p>
+                <p data-i18n="about_p3">مهمتنا هي دعم الحرف اليدوية وتقديم جودة استثنائية تجعل من كل منتج هدية مثالية لنفسك أو لمن تحب.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Handcrafting">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <i class="fa-solid fa-users"></i>
+                <h3 data-count="5000">+5000</h3>
+                <p data-i18n="stat_customers">عميل سعيد</p>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-heart"></i>
+                <h3 data-count="120">+120</h3>
+                <p data-i18n="stat_products">منتج فريد</p>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-star"></i>
+                <h3 data-count="3000">+3000</h3>
+                <p data-i18n="stat_reviews">تقييم إيجابي</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border: none;">
+                <p data-i18n="rights" style="margin-top: 30px;">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        appTranslations.ar.about_title = "قصتنا تبدأ بالشغف";
+        appTranslations.ar.about_p1 = "في هاند ميد، نؤمن بأن كل قطعة مصنوعة يدوياً تحمل في طياتها روحاً وقصة لا يمكن للآلات أن تصنعها. بدأنا رحلتنا من رغبة بسيطة في تقديم منتجات فريدة تعكس الجمال والدفء.";
+        appTranslations.ar.about_p2 = "نحن نتعاون مع أمهر الحرفيين والفنانين المحليين لنقدم لكم مجموعة منتقاة بعناية من الشموع المعطرة، الإكسسوارات، والأعمال الخشبية التي تضفي لمسة فنية دافئة على حياتكم اليومية.";
+        appTranslations.ar.about_p3 = "مهمتنا هي دعم الحرف اليدوية وتقديم جودة استثنائية تجعل من كل منتج هدية مثالية لنفسك أو لمن تحب.";
+        appTranslations.ar.stat_customers = "عميل سعيد";
+        appTranslations.ar.stat_products = "منتج فريد";
+        appTranslations.ar.stat_reviews = "تقييم إيجابي";
+
+        appTranslations.en.about_title = "Our Story Begins with Passion";
+        appTranslations.en.about_p1 = "At Hand Made, we believe that every handcrafted piece carries a soul and a story that machines simply cannot replicate. We started our journey from a simple desire to offer unique products that reflect beauty and warmth.";
+        appTranslations.en.about_p2 = "We collaborate with highly skilled local artisans and artists to bring you a carefully curated collection of scented candles, accessories, and woodwork that add a warm artistic touch to your daily life.";
+        appTranslations.en.about_p3 = "Our mission is to support craftsmanship and provide exceptional quality that makes each product a perfect gift for yourself or your loved ones.";
+        appTranslations.en.stat_customers = "Happy Customers";
+        appTranslations.en.stat_products = "Unique Products";
+        appTranslations.en.stat_reviews = "Positive Reviews";
+    </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_products">المنتجات | هاند ميد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background-color: var(--color-bg-darker);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .shop-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        /* Sidebar / Filters */
+        .sidebar {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        .filter-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 2px solid var(--color-bg-darker);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            padding-inline-end: 40px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-pill);
+            outline: none;
+            font-family: inherit;
+        }
+        .search-box i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            inset-inline-end: 15px;
+            color: var(--color-text-muted);
+        }
+
+        .category-list li {
+            margin-bottom: 8px;
+        }
+        .category-list button {
+            color: var(--color-text-muted);
+            transition: color var(--transition-fast);
+            font-size: 1rem;
+            text-align: start;
+            width: 100%;
+        }
+        .category-list button:hover, .category-list button.active {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .sort-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-family: inherit;
+            outline: none;
+            background-color: var(--color-white);
+            color: var(--color-text-main);
+        }
+
+        /* Products Grid wrapper */
+        .products-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        @media (max-width: 992px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" class="active" data-i18n="nav_products">المنتجات</a></li>
+                <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-counter">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 data-i18n="nav_products">المنتجات</h1>
+            <p class="text-muted" data-i18n="hero_subtitle">مجموعة فريدة من المنتجات المصنوعة بلمسة فنية وحب لتضيف الدفء إلى منزلك.</p>
+        </div>
+    </header>
+
+    <!-- Shop Content -->
+    <section class="container shop-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="filter-group">
+                <!-- Data i18n placeholder translated via script -->
+                <div class="search-box">
+                    <input type="text" id="searchInput" data-i18n="search_placeholder" placeholder="ابحث عن منتجات...">
+                    <i class="fa-solid fa-search"></i>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3 data-i18n="filter_category">التصنيفات</h3>
+                <ul class="category-list" id="categoryList">
+                    <li><button data-cat="all" class="active" data-i18n="filter_all">الكل</button></li>
+                    <li><button data-cat="candles" data-i18n="cat_candles">شموع معطرة</button></li>
+                    <li><button data-cat="accessories" data-i18n="cat_accessories">إكسسوارات يدوية</button></li>
+                    <li><button data-cat="woodwork" data-i18n="cat_woodwork">لوحات خشبية</button></li>
+                    <li><button data-cat="mugs" data-i18n="cat_mugs">مجات مطبوعة</button></li>
+                    <li><button data-cat="apparel" data-i18n="cat_apparel">تيشرتات DTF</button></li>
+                    <li><button data-cat="bags" data-i18n="cat_bags">حقائب قماش</button></li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3 data-i18n="filter_sort">الترتيب</h3>
+                <select class="sort-select" id="sortSelect">
+                    <option value="default" data-i18n="sort_default">الترتيب الافتراضي</option>
+                    <option value="low_high" data-i18n="sort_price_low">السعر: من الأقل للأعلى</option>
+                    <option value="high_low" data-i18n="sort_price_high">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <main class="products-wrapper">
+            <div class="product-grid" id="main-products-grid">
+                <!-- Injected via JS -->
+            </div>
+            
+            <!-- Empty state fallback -->
+            <div id="no-products-msg" style="display: none; text-align: center; padding: 50px 0;">
+                <i class="fa-solid fa-box-open" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                <h3 data-i18n="no_products" style="color: var(--color-text-muted);">لا توجد منتجات تطابق بحثك.</h3>
+            </div>
+        </main>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border: none;">
+                <p data-i18n="rights" style="margin-top: 30px;">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        // Additional translations
+        appTranslations.ar.filter_category = "التصنيفات";
+        appTranslations.ar.filter_sort = "الترتيب";
+        appTranslations.ar.no_products = "لا توجد منتجات تطابق بحثك.";
+
+        appTranslations.en.filter_category = "Categories";
+        appTranslations.en.filter_sort = "Sort By";
+        appTranslations.en.no_products = "No products match your search.";
+
+        // State for filters
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let currentSort = 'default';
+
+        const gridElement = document.getElementById('main-products-grid');
+        const noProductsMsg = document.getElementById('no-products-msg');
+
+        function renderProductCard(product) {
+            const isWishlisted = AppState.wishlist.includes(product.id);
+            const priceStr = `${product.price.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+            const catKey = 'cat_' + product.category;
+            const fallbackImage = 'https://images.unsplash.com/photo-1611076931754-055f9ce0eece?w=500&q=80';
+            
+            return `
+                <div class="product-card">
+                    <div class="badges">
+                        ${product.isFeatured ? `<span class="badge featured" data-i18n="sec_featured">${getLangText('sec_featured')}</span>` : ''}
+                        ${product.isBestSeller ? `<span class="badge bestseller" data-i18n="sec_bestsellers">${getLangText('sec_bestsellers')}</span>` : ''}
+                    </div>
+                    <button class="action-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${product.id}, this)">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                    <a href="product-details.html?id=${product.id}" class="product-image">
+                        <img src="${product.image.startsWith('assets') ? fallbackImage : product.image}" alt="${getProductLocal(product, 'name')}" loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category" data-i18n="${catKey}">${getLangText(catKey)}</span>
+                        <a href="product-details.html?id=${product.id}"><h3 class="product-title">${getProductLocal(product, 'name')}</h3></a>
+                        <div class="product-price">${priceStr}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="addToCart(${product.id}, 1)">
+                                <i class="fa-solid fa-cart-plus"></i> <span data-i18n="btn_add_to_cart">${getLangText('btn_add_to_cart')}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterAndRenderProducts() {
+            let filtered = [...productsData];
+
+            // 1. Search Filter
+            if (currentSearch) {
+                const term = currentSearch.toLowerCase();
+                filtered = filtered.filter(p => {
+                    return p.name.ar.toLowerCase().includes(term) || 
+                           p.name.en.toLowerCase().includes(term) ||
+                           p.description.ar.toLowerCase().includes(term) ||
+                           p.description.en.toLowerCase().includes(term);
+                });
+            }
+
+            // 2. Category Filter
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+
+            // 3. Sorting
+            if (currentSort === 'low_high') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'high_low') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            // Render
+            if (filtered.length > 0) {
+                gridElement.innerHTML = filtered.map(renderProductCard).join('');
+                gridElement.style.display = 'grid';
+                noProductsMsg.style.display = 'none';
+            } else {
+                gridElement.innerHTML = '';
+                gridElement.style.display = 'none';
+                noProductsMsg.style.display = 'block';
+            }
+        }
+
+        // Event Listeners for Filters
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            filterAndRenderProducts();
+        });
+
+        document.getElementById('categoryList').addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                // Update basic active class
+                document.querySelectorAll('.category-list button').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                currentCategory = e.target.getAttribute('data-cat');
+                filterAndRenderProducts();
+            }
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            filterAndRenderProducts();
+        });
+
+        // Re-render when language changes
+        window.addEventListener('langChanged', () => {
+            filterAndRenderProducts();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            filterAndRenderProducts();
+        });
+    </script>
+</body>
+</html>

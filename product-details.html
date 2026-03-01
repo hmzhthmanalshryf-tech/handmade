@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="nav_product_details">تفاصيل المنتج | هاند ميد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xxl);
+            margin-top: var(--spacing-xl);
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        /* Gallery */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            background-color: #f8f8f8;
+            box-shadow: var(--shadow-md);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .thumb.active {
+            border-color: var(--color-primary);
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Info */
+        .product-info-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-tag {
+            color: var(--color-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.2;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .description {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid #eee;
+        }
+
+        .action-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-pill);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fdfdfd;
+            color: var(--color-text-main);
+            font-size: 1.2rem;
+            transition: background var(--transition-fast);
+        }
+
+        .qty-btn:hover {
+            background: #eee;
+        }
+
+        .qty-input {
+            width: 50px;
+            height: 48px;
+            text-align: center;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            outline: none;
+        }
+        
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .btn-add {
+            flex-grow: 1;
+            height: 48px;
+            font-size: 1.1rem;
+        }
+
+        .btn-wishlist {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            color: var(--color-text-muted);
+            font-size: 1.2rem;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-wishlist:hover {
+            border-color: var(--color-error);
+            color: var(--color-error);
+        }
+        .btn-wishlist.active {
+            background-color: var(--color-error);
+            border-color: var(--color-error);
+            color: var(--color-white);
+        }
+
+        /* Features list */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-sm);
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-text-main);
+            font-size: 0.95rem;
+        }
+        .feature-item i {
+            color: var(--color-success);
+        }
+
+        @media (max-width: 992px) {
+            .product-details-container {
+                grid-template-columns: 1fr;
+            }
+            .main-image {
+                height: 400px;
+            }
+        }
+        @media (max-width: 576px) {
+            .action-group {
+                flex-wrap: wrap;
+            }
+            .btn-add {
+                order: 3;
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <!-- Navbar Layout -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Hand Made</span>
+            </a>
+            
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="products.html" class="active" data-i18n="nav_products">المنتجات</a></li>
+                <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+                <a href="cart.html" class="nav-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-counter">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Container -->
+    <div class="container product-details-container" id="productContainer">
+        <!-- Rendered via JS -->
+    </div>
+
+    <!-- Related Products -->
+    <section class="section-padding" style="background-color: var(--color-bg-darker);">
+        <div class="container">
+            <div class="section-title" style="margin-bottom: var(--spacing-lg);">
+                <h2 data-i18n="sec_related">منتجات ذات صلة</h2>
+            </div>
+            <div class="product-grid" id="related-products">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0; border: none;">
+                <p data-i18n="rights" style="margin-top: 30px;">جميع الحقوق محفوظة © 2026 هاند ميد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="lang.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        appTranslations.ar.nav_product_details = "تفاصيل المنتج";
+        appTranslations.ar.sec_related = "منتجات ذات صلة";
+        appTranslations.ar.feat_handmade = "صناعة يدوية 100%";
+        appTranslations.ar.feat_quality = "جودة ممتازة";
+        appTranslations.ar.feat_shipping = "شحن سريع وآمن";
+        appTranslations.ar.feat_support = "دعم متواصل";
+        
+        appTranslations.en.nav_product_details = "Product Details";
+        appTranslations.en.sec_related = "Related Products";
+        appTranslations.en.feat_handmade = "100% Handmade";
+        appTranslations.en.feat_quality = "Premium Quality";
+        appTranslations.en.feat_shipping = "Fast & Secure Shipping";
+        appTranslations.en.feat_support = "24/7 Support";
+
+        // Parse URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id')) || 1; // Default to 1 if not present
+        const currentProduct = productsData.find(p => p.id === productId);
+
+        function renderDetails() {
+            if (!currentProduct) {
+                document.getElementById('productContainer').innerHTML = `<h2 class="text-center" style="grid-column: 1/-1;" data-i18n="404_title">${getLangText('404_title')}</h2>`;
+                return;
+            }
+
+            const isWishlisted = AppState.wishlist.includes(currentProduct.id);
+            const fallbackImage = 'https://images.unsplash.com/photo-1611076931754-055f9ce0eece?w=800&q=80';
+            const imageUrl = currentProduct.image.startsWith('assets') ? fallbackImage : currentProduct.image;
+            const priceStr = `${currentProduct.price.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+            const catKey = 'cat_' + currentProduct.category;
+
+            const html = `
+                <!-- Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="${imageUrl}" alt="${getProductLocal(currentProduct, 'name')}">
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="product-info-wrap">
+                    <span class="category-tag" data-i18n="${catKey}">${getLangText(catKey)}</span>
+                    <h1 class="title">${getProductLocal(currentProduct, 'name')}</h1>
+                    <div class="price">${priceStr}</div>
+                    
+                    <p class="description">${getProductLocal(currentProduct, 'description')}</p>
+                    
+                    <div class="action-group">
+                        <div class="qty-controls">
+                            <button class="qty-btn" id="qtyMinus"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" id="qtyInput" class="qty-input" value="1" min="1" max="${currentProduct.stock}">
+                            <button class="qty-btn" id="qtyPlus"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-add" id="addToCartBtn">
+                            <i class="fa-solid fa-cart-plus"></i> <span data-i18n="btn_add_to_cart">${getLangText('btn_add_to_cart')}</span>
+                        </button>
+                        
+                        <button class="btn-wishlist ${isWishlisted ? 'active' : ''}" id="wishlistBtn" onclick="toggleWishlist(${currentProduct.id}, this)">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="features">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                            <span data-i18n="feat_handmade">${getLangText('feat_handmade')}</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-medal"></i>
+                            <span data-i18n="feat_quality">${getLangText('feat_quality')}</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <span data-i18n="feat_shipping">${getLangText('feat_shipping')}</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-headset"></i>
+                            <span data-i18n="feat_support">${getLangText('feat_support')}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('productContainer').innerHTML = html;
+            initQtyButtons();
+            
+            // Add To Cart Event
+            document.getElementById('addToCartBtn').addEventListener('click', () => {
+                const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+                addToCart(currentProduct.id, qty);
+            });
+        }
+
+        function initQtyButtons() {
+            const btnMinus = document.getElementById('qtyMinus');
+            const btnPlus = document.getElementById('qtyPlus');
+            const input = document.getElementById('qtyInput');
+
+            if(btnMinus && btnPlus && input) {
+                btnMinus.addEventListener('click', () => {
+                    let val = parseInt(input.value);
+                    if(val > 1) input.value = val - 1;
+                });
+                btnPlus.addEventListener('click', () => {
+                    let val = parseInt(input.value);
+                    let max = parseInt(input.getAttribute('max'));
+                    if(val < max) input.value = val + 1;
+                });
+            }
+        }
+
+        function renderRelated() {
+            if (!currentProduct) return;
+            // Get 4 products from same category, excluding current
+            const container = document.getElementById('related-products');
+            const related = productsData
+                .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+                .slice(0, 4);
+                
+            if(related.length === 0) {
+                // fallback to featured
+                const fallback = productsData.filter(p => p.isFeatured && p.id !== currentProduct.id).slice(0, 4);
+                container.innerHTML = fallback.map(renderMiniProductCard).join('');
+            } else {
+                container.innerHTML = related.map(renderMiniProductCard).join('');
+            }
+        }
+
+        // Reuse render logic from products page but simpler for related
+        function renderMiniProductCard(product) {
+            const isWishlisted = AppState.wishlist.includes(product.id);
+            const priceStr = `${product.price.toFixed(2)} <span data-i18n="currency">${getLangText('currency')}</span>`;
+            const catKey = 'cat_' + product.category;
+            const fallbackImage = 'https://images.unsplash.com/photo-1611076931754-055f9ce0eece?w=500&q=80';
+            
+            return `
+                <div class="product-card">
+                    <button class="action-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${product.id}, this)">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                    <a href="product-details.html?id=${product.id}" class="product-image">
+                        <img src="${product.image.startsWith('assets') ? fallbackImage : product.image}" alt="${getProductLocal(product, 'name')}" loading="lazy">
+                    </a>
+                    <div class="product-info">
+                        <span class="product-category" data-i18n="${catKey}">${getLangText(catKey)}</span>
+                        <a href="product-details.html?id=${product.id}"><h3 class="product-title">${getProductLocal(product, 'name')}</h3></a>
+                        <div class="product-price">${priceStr}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.addEventListener('langChanged', () => {
+            renderDetails();
+            renderRelated();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDetails();
+            renderRelated();
+        });
+    </script>
+</body>
+</html>
